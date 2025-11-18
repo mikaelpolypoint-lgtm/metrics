@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PDEV Metrics Dashboard</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div>
+          <p class="eyebrow">Monthly Controlling</p>
+          <h1>PDEV Metrics</h1>
+        </div>
+        <div class="selectors">
+          <label>
+            Program Increment
+            <select id="piSelect"></select>
+          </label>
+          <label>
+            Sprint
+            <select id="sprintSelect"></select>
+          </label>
+          <label>
+            Team
+            <select id="teamSelect"></select>
+          </label>
+        </div>
+      </header>
+
+      <main>
+        <section id="orgSummary" class="panel hidden"></section>
+
+        <section id="teamForm" class="panel">
+          <header class="panel-header">
+            <div>
+              <h2 id="panelTitle">Team Metrics</h2>
+              <p id="lastSaved" class="muted">Not saved yet</p>
+            </div>
+            <button id="exportBtn" class="ghost">Export JSON</button>
+          </header>
+
+          <div class="topic" id="projectManagementSection">
+            <div class="topic-header">
+              <h3>Project Management</h3>
+              <p>Captured at sprint end.</p>
+            </div>
+            <div class="topic-grid" id="projectFields"></div>
+          </div>
+
+          <div class="topic" id="capacitySection">
+            <div class="topic-header">
+              <h3>Capacity</h3>
+              <p>Values in CHF unless noted.</p>
+            </div>
+            <div class="topic-grid" id="capacityFields"></div>
+          </div>
+
+          <div class="topic" id="qualitySection">
+            <div class="topic-header">
+              <h3>Quality</h3>
+            </div>
+            <div class="topic-grid" id="qualityFields"></div>
+          </div>
+
+          <div class="actions">
+            <button id="resetBtn" class="ghost danger">Clear sprint data</button>
+            <button id="saveBtn">Save Metrics</button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <template id="metricCardTemplate">
+      <label class="metric-card">
+        <span class="metric-label"></span>
+        <input />
+        <small class="help-text"></small>
+      </label>
+    </template>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
+
